@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>The Sheerit Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:Gloock;src:url(assets/fonts/Gloock-Regular.ttf)}
+@font-face{font-family:GeistMono;src:url(assets/fonts/GeistMono-Regular.ttf)}
+@font-face{font-family:Instrument;src:url(assets/fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Instrument;font-style:italic;src:url(assets/fonts/InstrumentSerif-Italic.ttf)}
+:root{--paper:#f3f0e8;--ink:#141414;--grey:#8a867d;--hair:#c9c4b8;--m:72px}
+@page{size:1240px 1754px;margin:0}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1240px;height:1754px;background:var(--paper)}
+body{position:relative;overflow:hidden;color:var(--ink);font-family:"Noto Sans KR",sans-serif;
+  /* newsprint halftone grain */
+  background-image:radial-gradient(rgba(20,20,20,.045) .8px,transparent 1.1px);background-size:5px 5px}
+.mono{font-family:GeistMono,monospace;letter-spacing:.14em;text-transform:uppercase}
+.mono .k{letter-spacing:.02em;font-family:"Noto Sans KR";font-weight:500}
+.page{position:absolute;inset:0 var(--m)}
+
+/* dateline */
+.dateline{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#3c3a36}
+.dateline b{font-weight:400;color:var(--ink)}
+.langs span+span::before{content:"/";margin:0 .7em;color:var(--hair)}
+.rule{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--ink)}
+
+/* masthead */
+.logo{position:absolute;top:98px;left:50%;transform:translateX(-50%);width:600px;display:block}
+.nav{position:absolute;top:338px;left:0;right:0;height:58px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;
+  border-top:1px solid var(--ink);border-bottom:3px solid var(--ink);font-family:"Noto Sans KR";font-weight:700;font-size:17px;letter-spacing:.06em}
+.nav i{font-style:normal;color:var(--hair);font-weight:400}
+
+/* stage */
+.stage{position:absolute;top:436px;left:0;right:0;height:880px}
+.plate{position:absolute;left:50%;top:0;transform:translateX(-50%);width:880px;height:880px;background:#fff;
+  box-shadow:0 0 0 1px var(--ink)}
+.plate svg.qr{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
+.ticks{position:absolute;inset:-26px;pointer-events:none}
+.side{position:absolute;top:0;height:880px;width:60px;display:flex;align-items:center;justify-content:center}
+.side span{writing-mode:vertical-rl;text-orientation:sideways;font-size:12.5px;color:var(--grey);white-space:nowrap}
+.side.l{left:0}.side.r{right:0}
+.side.l span{transform:rotate(180deg)}
+.fig{position:absolute;z-index:2;font-size:11.5px;color:var(--grey)}
+
+/* headline block */
+.cap{position:absolute;top:1352px;left:0;right:0;display:flex;justify-content:space-between;font-size:12.5px;color:#3c3a36}
+.head{position:absolute;top:1388px;left:0;right:0;text-align:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:84px;line-height:1.08;letter-spacing:-.035em}
+.deck{position:absolute;top:1494px;left:0;right:0;text-align:center;font-family:Instrument,serif;font-style:italic;font-size:30px;color:#3c3a36;letter-spacing:.005em}
+
+/* sections */
+.cols{position:absolute;top:1558px;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink)}
+.cols div{padding:16px 22px 0;border-left:1px solid var(--hair)}
+.cols div:first-child{border-left:0;padding-left:0}
+.cols div:last-child{padding-right:0}
+.cols h4{font-family:GeistMono;font-weight:400;font-size:12px;letter-spacing:.18em;margin-bottom:9px}
+.cols p{font-size:17px;font-weight:500;letter-spacing:-.01em;word-spacing:.35em}
+
+.foot{position:absolute;top:1652px;left:0;right:0;display:flex;align-items:center;gap:22px}
+.foot .line{flex:1;border-top:1px solid var(--ink)}
+.foot .url{font-family:Gloock,serif;font-size:40px;letter-spacing:.01em;line-height:1}
+.star{width:18px;height:18px;flex:none}
+.fine{position:absolute;top:1704px;left:0;right:0;display:flex;justify-content:space-between;font-size:10.5px;color:var(--grey)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="dateline mono">
+    <span><b>2026.11.23</b>&nbsp;&nbsp;Mon</span>
+    <span>Front page · <span class="k">1면</span></span>
+    <span class="langs"><span>한국어</span><span>English</span><span>中文</span><span>日本語</span></span>
+  </div>
+  <div class="rule" style="top:78px"></div>
+
+  <img class="logo" src="assets/logo.png" alt="The Sheerit">
+
+  <nav class="nav"><span>NEWS</span><i>·</i><span>CULTURE</span><i>·</i><span>PEOPLE</span><i>·</i><span>OPINION</span><i>·</i><span>AGORA</span><i>·</i><span>THE SHEERIT</span></nav>
+
+  <section class="stage">
+    <div class="side l"><span class="mono">Point your camera here</span></div>
+    <div class="plate">
+      <svg class="ticks" viewBox="0 0 932 932" id="ticks"></svg>
+      <svg class="qr" id="qr" viewBox="0 0 37 37"></svg>
+    </div>
+    <div class="side r"><span class="mono"><span class="k">카메라를 대세요</span> &nbsp;→&nbsp; thesheerit.com</span></div>
+    <span class="fig mono" style="left:126px;top:16px">Fig. 01</span>
+    <span class="fig mono" style="right:126px;top:16px">29 × 29</span>
+    <span class="fig mono" style="left:126px;bottom:16px">Scan</span>
+    <span class="fig mono" style="right:126px;bottom:16px">Read</span>
+  </section>
+
+  <div class="cap mono"><span>Fig. 01 — <span class="k">오늘의 1면으로 가는 길</span></span><span>The Sheerit · <span class="k">더 셰리트</span></span></div>
+  <h1 class="head">스캔 한 번, 오늘의 1면.</h1>
+  <p class="deck">News, culture and people, in four languages.</p>
+
+  <div class="cols">
+    <div><h4>NEWS</h4><p>정치 사회 경제 국제</p></div>
+    <div><h4>CULTURE</h4><p>문화 예술 트렌드 라이프</p></div>
+    <div><h4>4 LANGUAGES</h4><p>한국어 English 中文 日本語</p></div>
+  </div>
+
+  <div class="foot">
+    <span class="line"></span>
+    <svg class="star" viewBox="0 0 20 20"><path d="M10 0C10.8 6.6 13.4 9.2 20 10 13.4 10.8 10.8 13.4 10 20 9.2 13.4 6.6 10.8 0 10 6.6 9.2 9.2 6.6 10 0Z" fill="#141414"/></svg>
+    <span class="url">thesheerit.com</span>
+    <svg class="star" viewBox="0 0 20 20"><path d="M10 0C10.8 6.6 13.4 9.2 20 10 13.4 10.8 10.8 13.4 10 20 9.2 13.4 6.6 10.8 0 10 6.6 9.2 9.2 6.6 10 0Z" fill="#141414"/></svg>
+    <span class="line"></span>
+  </div>
+  <div class="fine mono"><span><span class="k">제호</span> The Sheerit (<span class="k">더 셰리트</span>)</span><span><span class="k">등록 대구 아</span> 00580</span><span><span class="k">기사제보 · 문의</span> thesheerit.com</span></div>
+</div>
+
+<script>
+// QR modules sampled from the supplied code (29x29, version 3), redrawn as vectors with a 4-module quiet zone
+const bits="1111111000000111001110111111110000010011111111101001000001101110101011010100110010111011011101010001011011000101110110111010101100011001001011101100000101101100001001010000011111111010101010101010111111100000000110000101111100000000101111100100000011001011111000111010000000111000010101101011001010100101111100000101100001010001101110101111111110010001011111111011000001100000000011100010000011001100101010010101101101000001101000011111111110010000010111110101001111010111100000000100100110000101000000001111100000101010111000011000111111011000000110110010000001101010001111110000100010110000101111101111111100000000010011001101010001001011111110000010000101101011100100000101000001111111000101111011101011101001000111111011110111010101111110010100100000101110101001101001010001001101000001000010100110011000110111111110101011010111111011100";
+const N=29,Q=4;let d="";
+for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(bits[r*N+c]==="1")d+=`M${c+Q} ${r+Q}h1v1h-1z`;
+document.getElementById("qr").innerHTML=`<path d="${d}" fill="#141414"/>`;
+
+// atlas-style tick marks: one tick per module along each edge, longer every 5
+const t=document.getElementById("ticks"),u=880/37,o=26;let s="";
+for(let i=0;i<=37;i++){const p=o+i*u,L=(i-Q)%5===0&&i>=Q&&i<=N+Q?12:6;
+  s+=`M${p} ${o-L-4}V${o-4}M${p} ${932-o+4}V${932-o+4+L}M${o-L-4} ${p}H${o-4}M${932-o+4} ${p}H${932-o+4+L}`;}
+// corner crop marks
+[[0,0],[932,0],[0,932],[932,932]].forEach(([x,y])=>{const sx=x?-1:1,sy=y?-1:1;s+=`M${x} ${y+sy*o}h${sx*14}M${x+sx*o} ${y}v${sy*14}`});
+t.innerHTML=`<path d="${s}" stroke="#8a867d" stroke-width="1" fill="none"/>`;
+</script>
+</body>
+</html>
